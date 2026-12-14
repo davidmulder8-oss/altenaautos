@@ -4,7 +4,8 @@
    data/vehicles.json + images/cars/<slug>/ automatisch bij:
    - nieuwe advertentie  -> auto verschijnt op de site (met foto's)
    - prijs / gereserveerd -> status en prijs worden bijgewerkt
-   - advertentie weg      -> auto wordt "verkocht", na 60 dagen verwijderd
+   - advertentie weg      -> auto wordt "verkocht", na 14 dagen verwijderd
+   - opnieuw geplaatst    -> zelfde auto met nieuw nummer: oude vermelding verdwijnt
    Draait elk uur via .github/workflows/sync.yml (Node 20, geen packages nodig).
    Lokaal: node scripts/sync-marktplaats.mjs
    ========================================================= */
@@ -17,7 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_FILE = path.join(ROOT, "data", "vehicles.json");
 const PROFILE_URL = "https://www.marktplaats.nl/u/altena-auto-s/248670/";
 const SELLER_ID = 248670;
-const SOLD_KEEP_DAYS = 60;
+const SOLD_KEEP_DAYS = 14; // verkochte auto's blijven twee weken zichtbaar en verdwijnen daarna vanzelf
 const MAX_PHOTOS = 30;
 const REFRESH_PHOTOS = process.argv.includes("--refresh-photos"); // alle foto's opnieuw ophalen
 const HEADERS = {
@@ -289,7 +290,22 @@ async function main() {
     }
   }
 
-  // Advertenties die van Marktplaats verdwenen zijn -> verkocht, later verwijderen
+  // Opnieuw geplaatste advertenties: Marktplaats geeft dan een nieuw nummer, maar het is dezelfde auto
+  // (zelfde merk, model, bouwjaar en kilometerstand). De oude vermelding verdwijnt in plaats van "verkocht" te worden.
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const sameCar = (a, b) => a !== b && norm(a.brand) === norm(b.brand) && norm(a.model) === norm(b.model)
+    && a.year && a.year === b.year && a.mileage > 0 && Math.abs(a.mileage - b.mileage) <= 1000;
+  const newer = (a, b) => (seen.has(a.id) && !seen.has(b.id)) || (seen.has(a.id) === seen.has(b.id) && String(a.listedSince || "") > String(b.listedSince || ""));
+  for (const v of [...vehicles]) {
+    if (seen.has(v.id)) continue;
+    const successor = vehicles.find((o) => sameCar(o, v) && newer(o, v));
+    if (!successor) continue;
+    vehicles.splice(vehicles.indexOf(v), 1);
+    if (v.slug !== successor.slug) await rm(path.join(ROOT, "images", "cars", v.slug), { recursive: true, force: true });
+    log.push(`HERPLAATST: ${v.title} (oude advertentie ${v.id} vervangen door ${successor.id})`);
+  }
+
+  // Advertenties die van Marktplaats verdwenen zijn -> verkocht, na SOLD_KEEP_DAYS verwijderen
   for (const v of [...vehicles]) {
     if (seen.has(v.id)) continue;
     const hasPhoto = v.images?.[0] && (await exists(path.join(ROOT, v.images[0])));
