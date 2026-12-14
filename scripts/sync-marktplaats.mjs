@@ -224,6 +224,40 @@ function buildVehicle(listing, detail) {
   };
 }
 
+/* ---------- Nette schrijfwijze van merk, model en uitvoering ---------- */
+// Marktplaats levert soms "opel" of "santa-fe". Neem dan de schrijfwijze uit de advertentietitel over
+// ("Opel", "Santa Fe") en haal dubbele merknamen en de kilometerstand uit de uitvoering.
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function spellingFromTitle(word, title) {
+  if (!word) return word;
+  const parts = String(word).split(/[-\s]+/).filter(Boolean).map(escapeRe);
+  const m = String(title || "").match(new RegExp(`(?:^|\\s)(${parts.join("[-\\s]")})(?=\\s|$)`, "i"));
+  const allLower = word === word.toLowerCase();
+  const otherSeparators = m && m[1].replace(/[^-\s]/g, "") !== String(word).replace(/[^-\s]/g, "");
+  // Alleen overnemen als het merk/model helemaal klein staat of anders gescheiden is ("santa-fe" vs "Santa Fe");
+  // een titel in hoofdletters ("KARL") maakt van een nette naam geen schreeuwende naam.
+  let out = m && (allLower || otherSeparators) && m[1] !== m[1].toUpperCase() ? m[1] : word;
+  if (otherSeparators && out === word) out = m[1].split(/\s+/).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(" ");
+  return /[A-Z0-9]/.test(out.charAt(0)) ? out : out.charAt(0).toUpperCase() + out.slice(1);
+}
+function tidyNames(v) {
+  const before = JSON.stringify([v.brand, v.model, v.version]);
+  v.brand = spellingFromTitle(v.brand, v.title);
+  v.model = spellingFromTitle(v.model, v.title);
+  let version = String(v.version || "");
+  const lead = [v.brand, v.model].flatMap((w) => String(w).split(/[-\s]+/)).filter(Boolean).map((w) => w.toLowerCase());
+  let words = version.split(/\s+/);
+  while (words.length > 1 && lead.includes(words[0].toLowerCase())) words.shift();
+  version = words.join(" ");
+  if (v.mileage) {
+    const i = version.indexOf(String(v.mileage));
+    if (i > 0) version = version.slice(0, i);
+  }
+  version = version.replace(/\s+\d[\d.]*\s*km\b.*$/i, "").replace(/[\s.,;:-]+$/, "").trim();
+  if (version) v.version = version;
+  return before !== JSON.stringify([v.brand, v.model, v.version]);
+}
+
 /* ---------- Hoofdprogramma ---------- */
 async function main() {
   const file = JSON.parse((await readFile(DATA_FILE, "utf8")).replace(/^﻿/, ""));
@@ -325,6 +359,8 @@ async function main() {
       log.push(`VERWIJDERD: ${v.title}`);
     }
   }
+
+  for (const v of vehicles) if (tidyNames(v)) log.push(`NETJES: ${v.brand} ${v.model} ${v.version}`);
 
   // Sitemap met alle auto's voor Google (door Netlify doorgegeven als /sitemap-occasions.xml)
   const urls = vehicles.filter((v) => v.status !== "verkocht").map((v) => `  <url><loc>https://altenaautos.nl/occasions/${v.slug}/</loc></url>`);
