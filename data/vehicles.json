@@ -1,7 +1,81 @@
 {
   "_readme": "Centrale voorraaddata van Altena Auto's. Overgenomen van de live Marktplaats-advertenties op 21-09-2026 (zie marktplaatsUrl per auto voor de brontekst). Prijzen/status/kilometerstand veranderen doorlopend op Marktplaats. Dit bestand moet periodiek worden bijgewerkt totdat een automatische koppeling (zie /README.md) actief is. Foto's staan lokaal in images/cars/<slug>/01.jpg, 02.jpg, ...",
-  "lastSynced": "2026-12-15",
+  "lastSynced": "2026-12-16",
   "vehicles": [
+    {
+      "id": "m2477605768",
+      "slug": "peugeot-107-1-0-12v-millesim-200-airco-5drs-stb",
+      "brand": "Peugeot",
+      "model": "107",
+      "version": "1.0-12V Millesim 200 Airco 5drs stb",
+      "title": "Peugeot 107 1.0-12V Millesim 200 Airco 5drs stb",
+      "status": "beschikbaar",
+      "price": 2890,
+      "priceOnRequest": false,
+      "year": 2011,
+      "mileage": 156702,
+      "fuel": "Benzine",
+      "transmission": "Handgeschakeld",
+      "transmissionGears": 5,
+      "bodyType": "Hatchback",
+      "power": {
+        "pk": 68,
+        "kw": 50
+      },
+      "displacement": "1.0 liter",
+      "doors": 5,
+      "color": "Grijs metallic",
+      "seats": 4,
+      "apk": "Bij aflevering",
+      "firstOwner": null,
+      "nap": true,
+      "maintenanceBooklet": true,
+      "dealerMaintained": null,
+      "keys": "2 (1 handzender)",
+      "warranty": "In overleg (3-12 mnd)",
+      "deliveryCosts": "Op aanvraag",
+      "vatMargin": "Margeregeling (btw niet verrekenbaar voor ondernemers)",
+      "roadTax": "€ 70 - € 76 per kwartaal",
+      "fuelConsumptionCity": "5,4 l/100km (1 op 18,5)",
+      "fuelConsumptionHighway": "4 l/100km (1 op 25,0)",
+      "co2": "103 g/km",
+      "energyLabel": "A",
+      "topSpeed": "157 km/u",
+      "acceleration": "13,7 s (0-100 km/u)",
+      "tireSize": "155/65 R14",
+      "dimensions": "343 x 163 x 147 cm (L x B x H)",
+      "wheelbase": "234 cm",
+      "loadCapacity": "410 kg",
+      "gvw": "1.190 kg",
+      "equipment": [
+        "Achterbank in delen neerklapbaar",
+        "Airco",
+        "Elektrische ramen voor",
+        "Radio CD-speler",
+        "Stuurbekrachtiging",
+        "Stuur verstelbaar",
+        "Buitenspiegels in carrosseriekleur",
+        "Centrale deurvergrendeling met afstandsbediening",
+        "Metallic lak",
+        "Airbag(s) side voor",
+        "Airbag bestuurder",
+        "Airbag passagier",
+        "Anti Blokkeer Systeem",
+        "Anti Blokkeer Systeem (ABS)",
+        "Startblokkering"
+      ],
+      "description": "Peugeot 107 1.0-12V Millesim 200 Airco 5drs stb uit 2011 met 156.702 km. Benzine, Handgeschakeld, NAP-gecontroleerd. Bezichtiging op afspraak.",
+      "sellerNote": null,
+      "images": [
+        "images/cars/peugeot-107-1-0-12v-millesim-200-airco-5drs-stb/01.jpg",
+        "images/cars/peugeot-107-1-0-12v-millesim-200-airco-5drs-stb/02.jpg",
+        "images/cars/peugeot-107-1-0-12v-millesim-200-airco-5drs-stb/03.jpg",
+        "images/cars/peugeot-107-1-0-12v-millesim-200-airco-5drs-stb/04.jpg"
+      ],
+      "marktplaatsUrl": "https://www.marktplaats.nl/v/auto-s/peugeot/m2477605768-peugeot-107-1-0-12v-millesim-200-airco-5drs-stb-156702-km-na",
+      "marktplaatsPhotoCount": 4,
+      "listedSince": "2026-12-16"
+    },
     {
       "id": "m2477371674",
       "slug": "volkswagen-polo-1-4-16v-stb-3drs-217295-nap-bj-2003-nieuwe-a",
@@ -253,7 +327,7 @@
       "model": "Polo",
       "version": "1.2 TSI Comfortline Airco 5drs",
       "title": "Volkswagen Polo 1.2 TSI Comfortline Airco 5drs",
-      "status": "gereserveerd",
+      "status": "verkocht",
       "price": null,
       "priceOnRequest": true,
       "year": 2012,
@@ -333,7 +407,8 @@
       ],
       "marktplaatsUrl": "https://www.marktplaats.nl/v/auto-s/volkswagen/m2474588789-volkswagen-polo-1-2-tsi-comfortline-airco-5drs-207365-km-nap",
       "marktplaatsPhotoCount": 4,
-      "listedSince": "2026-12-07"
+      "listedSince": "2026-12-07",
+      "soldSince": "2026-12-16"
     },
     {
       "id": "m2472643168",
@@ -342,7 +417,7 @@
       "model": "Aygo",
       "version": "1.0-12V Cool 5drs Airco",
       "title": "Toyota Aygo 1.0-12V Cool 5drs Airco",
-      "status": "gereserveerd",
+      "status": "verkocht",
       "price": null,
       "priceOnRequest": true,
       "year": 2011,
@@ -402,7 +477,8 @@
       ],
       "marktplaatsUrl": "https://www.marktplaats.nl/v/auto-s/toyota/m2472643168-toyota-aygo-1-0-12v-cool-5drs-airco-222450-km-nap-bj-2011",
       "marktplaatsPhotoCount": 4,
-      "listedSince": "2026-12-02"
+      "listedSince": "2026-12-02",
+      "soldSince": "2026-12-16"
     },
     {
       "id": "m2472287292",
@@ -411,7 +487,7 @@
       "model": "Santa Fe",
       "version": "2.7i V6 Style 7p",
       "title": "Hyundai Santa Fe 2.7i V6 Style 7p.267174 km bj 2007 leer.sto",
-      "status": "gereserveerd",
+      "status": "verkocht",
       "price": null,
       "priceOnRequest": true,
       "year": 2007,
@@ -494,7 +570,8 @@
       ],
       "marktplaatsUrl": "https://www.marktplaats.nl/v/auto-s/hyundai/m2472287292-hyundai-santa-fe-2-7i-v6-style-7p-267174-km-bj-2007-leer-sto",
       "marktplaatsPhotoCount": 4,
-      "listedSince": "2026-12-01"
+      "listedSince": "2026-12-01",
+      "soldSince": "2026-12-16"
     },
     {
       "id": "m2472241276",
@@ -691,7 +768,7 @@
       "model": "Celerio",
       "version": "1.0 Comfort Airco 5 drs",
       "title": "Suzuki Celerio 1.0 Comfort Airco 5 drs",
-      "status": "gereserveerd",
+      "status": "verkocht",
       "price": null,
       "priceOnRequest": true,
       "year": 2015,
@@ -774,7 +851,8 @@
       ],
       "marktplaatsUrl": "https://www.marktplaats.nl/v/auto-s/suzuki/m2471949638-suzuki-celerio-1-0-comfort-airco-5-drs-74273-km-nap-bj-2015",
       "marktplaatsPhotoCount": 4,
-      "listedSince": "2026-11-30"
+      "listedSince": "2026-11-30",
+      "soldSince": "2026-12-16"
     },
     {
       "id": "m2471949839",
@@ -784,7 +862,7 @@
       "version": "1.6 One Holland Street airco navi",
       "title": "Mini Mini 1.6 One Holland Street airco navi 295870 nap bj 20",
       "status": "beschikbaar",
-      "price": 1990,
+      "price": 1500,
       "priceOnRequest": false,
       "year": 2013,
       "mileage": 295870,
