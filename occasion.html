@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Occasion | Altena Auto's</title>
+<meta name="description" content="Bekijk deze occasion bij Altena Auto's in 's-Hertogenbosch.">
+<link rel="canonical" href="https://altenaautos.nl/occasions">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Altena Auto's">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://altenaautos.nl/images/general/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://altenaautos.nl/images/general/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111315">
+<link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Naar hoofdinhoud</a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="/index.html" class="logo" aria-label="Altena Auto's, home">
+      <img class="logo-mark" src="/images/logo/logo-mark.png" alt="" width="360" height="194">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Hoofdnavigatie">
+      <a href="/index.html">Home</a>
+      <a href="/occasions.html" aria-current="page">Occasions</a>
+      <a href="/over-ons.html">Over ons</a>
+      <a href="/inruilen.html">Inruilen</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/occasions.html" class="btn btn-primary"><span class="btn-label">Bekijk occasions</span></a>
+      <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="main-nav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-hero" style="padding-bottom:0;">
+    <video class="page-hero-media" autoplay muted loop playsinline preload="metadata" poster="/images/general/hero-poster.jpg" aria-hidden="true"><source src="/images/general/hero-720.mp4" type="video/mp4"></video>
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/index.html">Home</a><span>/</span>
+        <a href="/occasions.html">Occasions</a><span>/</span>
+        <span aria-current="page" id="crumb">Occasion</span>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding-top:36px;">
+    <div class="container">
+      <p id="loading" style="padding:80px 0; text-align:center;">Occasion wordt geladen…</p>
+
+      <div id="not-found" style="display:none; padding:80px 0; text-align:center;">
+        <h2>Deze auto is niet gevonden</h2>
+        <p style="margin:14px 0 28px;">Hij staat niet meer in onze voorraad. Bekijk de actuele occasions.</p>
+        <a href="/occasions.html" class="btn btn-primary">Alle occasions</a>
+      </div>
+
+      <div id="content" style="display:none;">
+        <div id="status-notice"></div>
+
+        <div class="detail-layout">
+          <div>
+            <div class="gallery-main" id="gallery-main"></div>
+            <div class="gallery-thumbs" id="gallery-thumbs"></div>
+
+            <div class="detail-section">
+              <h2>Beschrijving</h2>
+              <p class="detail-description" id="description"></p>
+            </div>
+
+            <div class="detail-section">
+              <h2>Specificaties</h2>
+              <table class="spec-table"><tbody id="spec-rows"></tbody></table>
+            </div>
+
+            <div class="detail-section">
+              <h2>Uitrusting</h2>
+              <ul class="equipment-grid" id="equipment"></ul>
+            </div>
+          </div>
+
+          <div>
+            <div style="position:sticky; top:calc(var(--header-h) + 20px);">
+              <div class="sidebar-card">
+                <span class="brand" id="s-brand" style="color:var(--color-text-muted); font-weight:500; font-size:0.95rem;"></span>
+                <h1 id="s-model" style="text-transform:none; font-size:1.6rem; margin:4px 0 2px;"></h1>
+                <p id="s-version" style="color:var(--color-text-muted); margin-bottom:14px;"></p>
+                <div id="s-badge"></div>
+                <div class="detail-price"><span id="s-price"></span><small id="s-price-note"></small></div>
+
+                <div class="quick-specs" style="grid-template-columns:repeat(2,1fr); margin:22px 0 0; padding:18px 0 0; border-bottom:none;">
+                  <div class="item"><span class="label">Bouwjaar</span><span class="value" id="q-year"></span></div>
+                  <div class="item"><span class="label">Km-stand</span><span class="value" id="q-km"></span></div>
+                  <div class="item"><span class="label">Brandstof</span><span class="value" id="q-fuel"></span></div>
+                  <div class="item"><span class="label">Transmissie</span><span class="value" id="q-trans"></span></div>
+                </div>
+
+                <h3 style="margin-top:26px; font-size:1.05rem;">Interesse in deze auto?</h3>
+                <div class="stack">
+                  <a href="/contact.html" id="l-contact" class="btn btn-primary btn-block">Neem contact op</a>
+                  <a href="/contact.html" id="l-visit" class="btn btn-outline btn-block">Plan een bezichtiging</a>
+                  <a href="tel:+31621816055" class="btn btn-outline btn-block">Bel direct: 06 - 218 16 055</a>
+                  <span id="l-mp"></span>
+                </div>
+                <p class="sidebar-note">Kom langs voor een bezichtiging op afspraak (9.00 - 17.00 uur): Uilenwaard 44, 's-Hertogenbosch. Telefonisch bereikbaar tot 22.00 uur.</p>
+              </div>
+
+              <div class="sidebar-card">
+                <h3>Zekerheden</h3>
+                <ul class="equipment-grid" id="trust" style="grid-template-columns:1fr;"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="/index.html" class="logo" aria-label="Altena Auto's, home">
+          <img class="logo-full" src="/images/logo/logo-full.png" alt="Betrouwbare Occasions, occasiondealer in 's-Hertogenbosch" width="900" height="450">
+        </a>
+        <p>Betrouwbare occasions en persoonlijk advies in 's-Hertogenbosch. Kom langs voor een bezichtiging op afspraak.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigatie</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/occasions.html">Occasions</a></li>
+          <li><a href="/over-ons.html">Over ons</a></li>
+          <li><a href="/inruilen.html">Inruilen</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+31621816055">06 - 218 16 055</a></li>
+          <li><a href="mailto:info@altenaautos.nl">info@altenaautos.nl</a></li>
+          <li>Uilenwaard 44<br>5236 WB 's-Hertogenbosch</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Elders</h4>
+        <ul>
+          <li><a href="https://www.marktplaats.nl/u/altena-auto-s/248670/" target="_blank" rel="noopener">Marktplaats-profiel</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footer-year"></span> Altena Auto's · KvK 56380933 · <a href="/privacybeleid.html">Privacybeleid</a> · <button type="button" class="cookie-settings-link">Cookie-instellingen</button></span>
+      <span class="credit">Website door <a href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta-bar">
+  <a href="tel:+31621816055" class="btn btn-outline">Bel direct</a>
+  <a href="/contact.html" id="l-contact-mobile" class="btn btn-primary">Neem contact op</a>
+</div>
+
+<script src="/js/vehicles.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/occasion.js"></script>
+</body>
+</html>
